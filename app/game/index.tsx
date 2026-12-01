@@ -25,7 +25,7 @@ import {
 } from '@config/types'
 import { audioManager } from '../../modules/audioManager'
 import { settingsManager } from '../../modules/settingsManager'
-import { isDebugToolsEnabled } from '../../modules/debugTools'
+import { isDebugToolsEnabled, isUnlimitedJauntEnabled } from '../../modules/debugTools'
 import { UI_CONSTANTS, TIMING_CONSTANTS } from '../../constants/Game'
 import {
   executeRangedAttack,
@@ -1187,7 +1187,7 @@ export default function Game() {
   ])
 
   const handleJauntPress = useCallback(() => {
-    if (!state.player.jauntUnlocked) {
+    if (!state.player.jauntUnlocked && !isUnlimitedJauntEnabled()) {
       if (__DEV__) {
         console.log('🌀 Jaunt ability not unlocked')
       }
@@ -1376,8 +1376,8 @@ export default function Game() {
           hideUnlocked={state.player.hideUnlocked}
           hideChargeTurns={state.player.hideChargeTurns}
           hideActive={state.player.hideActive}
-          jauntUnlocked={state.player.jauntUnlocked}
-          jauntCrystalCharges={state.player.jauntCrystalCharges}
+          jauntUnlocked={state.player.jauntUnlocked || isUnlimitedJauntEnabled()}
+          jauntCrystalCharges={isUnlimitedJauntEnabled() ? 5 : state.player.jauntCrystalCharges}
           jauntCrystalReserve={state.player.jauntCrystalReserve}
           isJauntArmed={state.player.isJauntArmed}
           inCombat={state.inCombat}

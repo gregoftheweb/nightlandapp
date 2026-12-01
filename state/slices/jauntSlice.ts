@@ -4,7 +4,7 @@ import { GameState } from '../../config/types'
 import { logIfDev } from '../../modules/utils'
 import { Position } from '../../config/types/primitives'
 import { toIntegerTilePosition } from '../../modules/playerPosition'
-import { isDebugToolsEnabled } from '../../modules/debugTools'
+import { isDebugToolsEnabled, isUnlimitedJauntEnabled } from '../../modules/debugTools'
 
 // Counter to ensure unique flash IDs even with rapid successive teleports
 let flashIdCounter = 0
@@ -48,15 +48,16 @@ export function reduceJaunt(state: GameState, action: any): GameState | null {
   switch (action.type) {
     case 'ARM_JAUNT': {
       const { jauntUnlocked, jauntCrystalCharges, isJauntArmed } = state.player
+      const freeJaunt = isUnlimitedJauntEnabled()
 
       // Can't arm if not unlocked
-      if (!jauntUnlocked) {
+      if (!jauntUnlocked && !freeJaunt) {
         logIfDev('[Jaunt] Cannot arm - ability not unlocked')
         return state
       }
 
       // Can't arm if no charges
-      if (jauntCrystalCharges <= 0) {
+      if (jauntCrystalCharges <= 0 && !freeJaunt) {
         logIfDev('[Jaunt] Cannot arm - no charges available')
         return state
       }
@@ -103,9 +104,10 @@ export function reduceJaunt(state: GameState, action: any): GameState | null {
     case 'EXECUTE_JAUNT': {
       const { jauntUnlocked, jauntCrystalCharges, jauntCrystalReserve, isJauntArmed } = state.player
       const { targetPosition } = action.payload as { targetPosition: Position }
+      const freeJaunt = isUnlimitedJauntEnabled()
 
       // Validate preconditions
-      if (!jauntUnlocked || jauntCrystalCharges <= 0 || !isJauntArmed) {
+      if (((!jauntUnlocked || jauntCrystalCharges <= 0) && !freeJaunt) || !isJauntArmed) {
         logIfDev('[Jaunt] Cannot execute - invalid state')
         return state
       }
@@ -116,7 +118,7 @@ export function reduceJaunt(state: GameState, action: any): GameState | null {
 
       logIfDev('[Jaunt] Teleporting to position', {
         target: clampedPosition,
-        chargesRemaining: jauntCrystalCharges - 1,
+        chargesRemaining: freeJaunt ? jauntCrystalCharges : jauntCrystalCharges - 1,
       })
 
       // Create a teleport flash effect at the destination
@@ -137,8 +139,16 @@ export function reduceJaunt(state: GameState, action: any): GameState | null {
         ...teleportedState,
         player: {
           ...teleportedState.player,
-          jauntCrystalCharges: reloadFromReserve ? 5 : jauntCrystalCharges - 1,
-          jauntCrystalReserve: reloadFromReserve ? jauntCrystalReserve - 1 : jauntCrystalReserve,
+          jauntCrystalCharges: freeJaunt
+            ? jauntCrystalCharges
+            : reloadFromReserve
+              ? 5
+              : jauntCrystalCharges - 1,
+          jauntCrystalReserve: freeJaunt
+            ? jauntCrystalReserve
+            : reloadFromReserve
+              ? jauntCrystalReserve - 1
+              : jauntCrystalReserve,
           isJauntArmed: false,
         },
         // Jaunting away is a combat exit. Return the HUD/action gate to travel mode and
@@ -186,6 +196,7 @@ export function jauntExecutionActions(
   targetPosition: Position
 ): any[] {
   const actions: any[] = [{ type: 'EXECUTE_JAUNT', payload: { targetPosition } }]
+  if (isUnlimitedJauntEnabled()) return actions
   if (!player.jauntUnlocked || !player.isJauntArmed || player.jauntCrystalCharges !== 1) {
     return actions
   }

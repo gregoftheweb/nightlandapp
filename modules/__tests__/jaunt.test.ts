@@ -216,6 +216,32 @@ describe('Jaunt crystal resource', () => {
     expect(depleted.player.jauntCrystalCharges).toBe(0)
   })
 
+  it('allows unlimited Jaunts in the installable debug build without changing crystal inventory', () => {
+    const previousValue = process.env.EXPO_PUBLIC_DEBUG_TOOLS
+    process.env.EXPO_PUBLIC_DEBUG_TOOLS = 'true'
+    try {
+      const lockedPlayer = {
+        ...player,
+        jauntUnlocked: false,
+        jauntCrystalCharges: 0,
+      }
+      const armed = reduceJaunt({ ...state, player: lockedPlayer }, { type: 'ARM_JAUNT' })!
+      expect(armed.player.isJauntArmed).toBe(true)
+      expect(jauntExecutionActions(armed.player, { col: 200, row: 200 })).toHaveLength(1)
+
+      const arrived = reduceJaunt(armed, {
+        type: 'EXECUTE_JAUNT',
+        payload: { targetPosition: { col: 200, row: 200 } },
+      })!
+      expect(arrived.player.position).toEqual({ col: 200, row: 200 })
+      expect(arrived.player.jauntCrystalCharges).toBe(0)
+      expect(arrived.player.jauntUnlocked).toBe(false)
+    } finally {
+      if (previousValue === undefined) delete process.env.EXPO_PUBLIC_DEBUG_TOOLS
+      else process.env.EXPO_PUBLIC_DEBUG_TOOLS = previousValue
+    }
+  })
+
   function execute(updatedPlayer: Player): GameState {
     return reduceJaunt(
       { ...state, player: updatedPlayer },

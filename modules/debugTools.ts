@@ -24,3 +24,8 @@
 export function isDebugToolsEnabled(): boolean {
   return __DEV__ || process.env.EXPO_PUBLIC_DEBUG_TOOLS === 'true'
 }
+
+/** The installable alpha build grants free Jaunts for map walkthroughs. */
+export function isUnlimitedJauntEnabled(): boolean {
+  return process.env.EXPO_PUBLIC_DEBUG_TOOLS === 'true'
+}
