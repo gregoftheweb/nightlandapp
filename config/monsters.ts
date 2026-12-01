@@ -4,6 +4,7 @@ import { MonsterTemplate, GreatPowerTemplate } from './types'
 import abhumanIMG from '@assets/images/sprites/monsters/abhuman.webp'
 import night_houndIMG from '@assets/images/sprites/monsters/nighthound4.webp'
 import giantSlugIMG from '@assets/images/sprites/monsters/giant-slug.webp'
+import silentOneIMG from '@assets/images/sprites/monsters/sprite-silent-one.png'
 // Source filenames select art by direction; existing board instances keep their IDs and positions.
 import watcher_seIMG from '@assets/images/sprites/great-powers/watcher-south-east-circle.webp'
 import watcher_nwIMG from '@assets/images/sprites/great-powers/watcher-north-west.webp'
@@ -14,6 +15,20 @@ import watcher_sIMG from '@assets/images/sprites/great-powers/watcher-south.webp
 // -------------------- REGULAR MONSTERS --------------------
 // Base monster templates - Static definitions without runtime state
 const monsterTemplates: MonsterTemplate[] = [
+  {
+    kind: 'monster',
+    shortName: 'silent_one',
+    category: 'regular',
+    name: 'Silent One',
+    description:
+      'A hooded figure on the old road. It does not hunt; approaching it is another matter.',
+    image: silentOneIMG,
+    maxHP: 45,
+    attack: 30,
+    ac: 15,
+    moveRate: 1,
+    moveEveryTurns: 2,
+  },
   {
     kind: 'monster',
     shortName: 'abhuman',

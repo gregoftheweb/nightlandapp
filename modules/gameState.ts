@@ -374,6 +374,7 @@ export const fromSnapshot = (snapshot: GameSnapshot | null | undefined): GameSta
 
   result.player = {
     ...result.player,
+    graceUnlocked: result.player.graceUnlocked ?? false,
     position: toIntegerTilePosition(result.player.position),
   }
 

@@ -93,6 +93,18 @@ export const GAMEBOARD_IMAGE_ASSETS: readonly GameBoardImageAsset[] = Object.fre
     height: 1254,
   },
   {
+    id: 'building-house-of-silence',
+    source: require('@assets/images/sprites/buildings/gameboard-buildings/house-of-silence.png'),
+    width: 1254,
+    height: 1254,
+  },
+  {
+    id: 'silent-road-segment',
+    source: require('@assets/images/sprites/buildings/silent-road-segment.png'),
+    width: 1254,
+    height: 1254,
+  },
+  {
     id: 'building-pools',
     source: require('@assets/images/sprites/buildings/gameboard-buildings/pool-of-peace.webp'),
     width: 1254,
@@ -204,6 +216,12 @@ export const GAMEBOARD_IMAGE_ASSETS: readonly GameBoardImageAsset[] = Object.fre
     id: 'monster-giant-slug',
     source: require('@assets/images/sprites/monsters/giant-slug.webp'),
     width: 263,
+    height: 263,
+  },
+  {
+    id: 'monster-silent-one',
+    source: require('@assets/images/sprites/monsters/sprite-silent-one.png'),
+    width: 262,
     height: 263,
   },
   {

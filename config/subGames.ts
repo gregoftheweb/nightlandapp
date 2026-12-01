@@ -11,6 +11,7 @@ import aeroWreckageIMG from '@assets/images/sprites/buildings/gameboard-building
 import hermitIMG from '@assets/images/sprites/buildings/gameboard-buildings/hermit-hollow.webp'
 import deepSiloIMG from '@assets/images/sprites/buildings/gameboard-buildings/silo.webp'
 import runeObeliskIMG from '@assets/images/sprites/buildings/gameboard-buildings/rune-obelisk.webp'
+import maryPoolIMG from '@assets/images/sprites/buildings/gameboard-buildings/pool-of-peace.webp'
 import { parsedTimedEncounterContentResult } from '@/app/sub-games/_shared/timed-encounter/contentCatalog'
 import { HOUSE_TEXTURES } from '@/app/sub-games/house-of-silence/_config/assets'
 
@@ -75,6 +76,28 @@ export function createSubGameRegistry(
 const returnsNormally = { signalRpgResume: true, exitSubGame: true } as const
 
 const definitions: SubGameInstanceDefinition[] = [
+  {
+    instanceId: 'pool-of-mary',
+    shapeId: 'one-off',
+    entryRoute: '/sub-games/pool-of-mary',
+    title: 'The Pool of Mary',
+    description: 'A sheltered fold of stone lies in the shadow of the House of Silence.',
+    introBackgroundImage: maryPoolIMG,
+    lifecycle: {
+      completion: { event: 'Christos rises from the pool', idempotent: true },
+      failure: { exit: 'safe' },
+      waypoint: { createsWaypoint: false },
+      revisit: 'restart',
+      progress: { mode: 'local-only' },
+      reward: {
+        kind: 'ability',
+        id: 'unlock_grace_ability',
+        grantEvent: 'Christos rises from the pool',
+        idempotent: true,
+      },
+      returnToRpg: returnsNormally,
+    },
+  },
   {
     instanceId: 'house-of-silence',
     shapeId: 'one-off',

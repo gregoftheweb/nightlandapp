@@ -376,7 +376,12 @@ function GameBoard({
         !!(launch && building.position && playerPos) &&
         isPlayerOnObject(playerPos, building.position, buildingWidth, buildingHeight)
 
-      const canLaunch = !!(launch && (!launch.requiresPlayerOnObject || playerOnObject))
+      const needsGrace = building.shortName === 'houseOfSilence' && !state.player.graceUnlocked
+      const canLaunch = !!(
+        launch &&
+        !needsGrace &&
+        (!launch.requiresPlayerOnObject || playerOnObject)
+      )
 
       if (canLaunch && launch) {
         const handleCtaPress = () => {
@@ -394,14 +399,16 @@ function GameBoard({
       } else {
         showInfo(
           building.name || building.shortName || 'Building',
-          building.description || 'An interesting structure in the world.',
+          needsGrace
+            ? `${building.description ?? ''} Christos cannot cross the threshold while the cold still reaches his heart. The pool below the House may hold an answer.`
+            : building.description || 'An interesting structure in the world.',
           building.image as ImageSourcePropType
         )
       }
 
       onBuildingTap?.(building)
     },
-    [onBuildingTap, showInfo, state.player?.position]
+    [onBuildingTap, showInfo, state.player?.position, state.player?.graceUnlocked]
   )
 
   const handleItemTap = useCallback(

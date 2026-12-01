@@ -66,6 +66,7 @@ describe('getObjectAtPoint', () => {
       jauntCrystalReserve: 0,
       isJauntArmed: false,
       runeCipherLearned: false,
+      graceUnlocked: false,
     }
 
     return {

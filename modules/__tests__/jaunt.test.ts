@@ -39,6 +39,7 @@ describe('Jaunt crystal resource', () => {
       jauntCrystalReserve: 0,
       isJauntArmed: false,
       runeCipherLearned: false,
+      graceUnlocked: false,
     }
     state = {
       level: {

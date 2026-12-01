@@ -541,7 +541,8 @@ export default function Game() {
             state.player.position.col < building.position.col + buildingWidth
           : false
 
-      const canLaunch = launch && (!launch.requiresPlayerOnObject || playerOnObject)
+      const needsGrace = building.shortName === 'houseOfSilence' && !state.player.graceUnlocked
+      const canLaunch = launch && !needsGrace && (!launch.requiresPlayerOnObject || playerOnObject)
 
       if (canLaunch && launch) {
         const handleCtaPress = () => {
@@ -562,12 +563,14 @@ export default function Game() {
       } else {
         showInfoRef.current(
           building.name || building.shortName || 'Building',
-          building.description || 'An interesting structure in the world.',
+          needsGrace
+            ? `${building.description ?? ''} Christos cannot cross the threshold while the cold still reaches his heart. The pool below the House may hold an answer.`
+            : building.description || 'An interesting structure in the world.',
           building.image
         )
       }
     },
-    [state.player.position]
+    [state.player.position, state.player.graceUnlocked]
   )
 
   const showNonCollisionObjectInfo = useCallback((obj: NonCollisionObject) => {

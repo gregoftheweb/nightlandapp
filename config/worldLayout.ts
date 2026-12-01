@@ -2,6 +2,9 @@
 export const REDOUBT_POSITION = { row: 192, col: 192 } as const
 export const PLAYER_START_POSITION = { row: 203, col: 200 } as const
 export const NORTHERN_TRAIL_DESTINATION = { row: 56, col: 224 } as const
+export const HOUSE_OF_SILENCE_POSITION = { row: 35, col: 216 } as const
+export const MARY_POOL_POSITION = { row: 52, col: 216 } as const
+export const SILENT_ROAD = { startRow: 60, endRow: 180, col: 221, segmentHeight: 10 } as const
 // Approximate reference-map anchors around the central Redoubt, north at the top.
 // Coordinates mark the upper-left corner of each Watcher's 6×6 footprint.
 export const WATCHER_POSITIONS = {

@@ -12,6 +12,9 @@ import {
   NORTHERN_TRAIL_DESTINATION,
   EXPEDITION_TRAIL_LENGTH,
   WATCHER_POSITIONS,
+  HOUSE_OF_SILENCE_POSITION,
+  MARY_POOL_POSITION,
+  SILENT_ROAD,
 } from './worldLayout'
 import { Level } from './types'
 import { NIGHTLAND_TERRAIN } from './terrain'
@@ -64,12 +67,26 @@ export const levels: Record<LevelId, Level> = {
     // OBJECTS - Buildings and structures (including pools)
     objects: [
       createObjectInstance('redoubt', REDOUBT_POSITION),
+      createObjectInstance('houseOfSilence', HOUSE_OF_SILENCE_POSITION),
+      createObjectInstance('maryPool', MARY_POOL_POSITION),
       createObjectInstance('healingPool', { row: 375, col: 20 }),
       createObjectInstance('poisonPool', { row: 250, col: 250 }),
       createObjectInstance('cursedTotem', { row: 385, col: 220 }),
     ],
 
     nonCollisionObjects: [
+      ...Array.from(
+        { length: (SILENT_ROAD.endRow - SILENT_ROAD.startRow) / SILENT_ROAD.segmentHeight },
+        (_, index) =>
+          createNonCollisionObject(
+            'silent-road',
+            {
+              row: SILENT_ROAD.startRow + index * SILENT_ROAD.segmentHeight,
+              col: SILENT_ROAD.col,
+            },
+            0
+          )
+      ),
       createNonCollisionObject('river', { row: 340, col: 195 }, 0, {
         canTap: false,
         width: 22,

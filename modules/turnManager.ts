@@ -11,6 +11,7 @@ import { SPAWN_CONSTANTS } from '../constants/Game'
 import { logIfDev } from './utils'
 import { settingsManager } from './settingsManager'
 import { reducer as gameReducer } from '../state/reducer'
+import { SILENT_ROAD } from '@config/worldLayout'
 
 const DEBUG_TURN_TIMING = true
 
@@ -417,6 +418,25 @@ export const initializeStartingMonsters = (
   if (settingsManager.getMonstersDisabled()) {
     logIfDev('🎯 SKIPPING initial monster spawn (debug: monsters disabled)')
     return
+  }
+
+  if (state.currentLevelId === '1') {
+    const silentOne = getMonsterTemplate('silent_one')
+    if (silentOne) {
+      for (const [index, row] of [72, 102, 132, 162].entries()) {
+        const instance: MonsterInstance = {
+          id: `silent-road-${index}`,
+          templateId: 'silent_one',
+          position: { row, col: SILENT_ROAD.col + 2 },
+          currentHP: silentOne.maxHP,
+          patrolDirection: -1,
+        }
+        dispatch({
+          type: 'SPAWN_MONSTER',
+          payload: { monster: hydrateMonster(silentOne, instance) },
+        })
+      }
+    }
   }
 
   const abhumanTemplate = getMonsterTemplate('abhuman')

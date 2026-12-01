@@ -38,6 +38,27 @@ describe('central Redoubt expedition', () => {
     expect(state.trailNetwork!.resolve({ type: 'trunk', progressPct: 1 })).toEqual(
       NORTHERN_TRAIL_DESTINATION
     )
+    expect(state.objects.find((object) => object.shortName === 'houseOfSilence')?.size).toEqual({
+      width: 16,
+      height: 16,
+    })
+    expect(state.objects.some((object) => object.shortName === 'maryPool')).toBe(true)
+    for (const [instanceId, clueName] of [
+      ['word-tile-crypt-03', 'silentOnesClue'],
+      ['word-tile-crypt-04', 'hiddenClue'],
+      ['word-tile-crypt-05', 'avalonClue'],
+    ]) {
+      const placement = state.encounterPlacements.find((entry) => entry.instanceId === instanceId)
+      const clue = state.items.find((item) => item.shortName === clueName)
+      expect(placement).toBeDefined()
+      expect(clue?.position).toBeDefined()
+      expect(
+        Math.hypot(
+          clue!.position!.row - placement!.position.row,
+          clue!.position!.col - placement!.position.col
+        )
+      ).toBeLessThan(10)
+    }
   })
 
   test('each level uses its own spawn and grid dimensions, rather than Level 1 player defaults', () => {

@@ -614,6 +614,22 @@ const executeUnlockRuneCipherEffect: EffectHandler<'unlock_rune_cipher'> = (effe
   }
 }
 
+/** Mary's pool grants a permanent protection for the final approach. */
+const executeUnlockGraceAbilityEffect: EffectHandler<'unlock_grace_ability'> = (_, context) => {
+  const { state, dispatch, showDialog } = context
+  if (state.player.graceUnlocked) {
+    return { success: false, message: 'The water is still.', consumeItem: false }
+  }
+  dispatch({
+    type: 'UPDATE_PLAYER',
+    payload: { updates: { graceUnlocked: true, currentHP: state.player.maxHP } },
+  })
+  const message =
+    'Christos falls beside the worn statue. The dry basin fills around him, and the cold leaves his wound. In a waking dream he hears: “Man is not forsaken.” When he rises, a quiet warmth remains beside his heart.'
+  showDialog?.(message, 8000)
+  return { success: true, message, consumeItem: false }
+}
+
 // ==================== EFFECT HANDLER REGISTRY ====================
 
 /**
@@ -635,6 +651,7 @@ type EffectByType = {
   showMessage: Extract<Effect, { type: 'showMessage' }>
   unlock_hide_ability: Extract<Effect, { type: 'unlock_hide_ability' }>
   unlock_rune_cipher: Extract<Effect, { type: 'unlock_rune_cipher' }>
+  unlock_grace_ability: Extract<Effect, { type: 'unlock_grace_ability' }>
   cloaking: Extract<Effect, { type: 'cloaking' }>
 }
 
@@ -692,6 +709,7 @@ const EFFECT_HANDLERS: {
   showMessage: executeShowMessageEffect,
   unlock_hide_ability: executeUnlockHideAbilityEffect,
   unlock_rune_cipher: executeUnlockRuneCipherEffect,
+  unlock_grace_ability: executeUnlockGraceAbilityEffect,
   // Add new effect handlers here as they are implemented
 }
 
@@ -755,6 +773,10 @@ const dispatchEffect = (effect: Effect, context: EffectContext): EffectResult =>
     }
     case 'unlock_rune_cipher': {
       const handler = EFFECT_HANDLERS.unlock_rune_cipher
+      return handler ? handler(effect, context) : unknownEffectResult(effect.type)
+    }
+    case 'unlock_grace_ability': {
+      const handler = EFFECT_HANDLERS.unlock_grace_ability
       return handler ? handler(effect, context) : unknownEffectResult(effect.type)
     }
     case 'stun':

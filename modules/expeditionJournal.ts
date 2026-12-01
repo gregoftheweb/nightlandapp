@@ -87,6 +87,14 @@ export function deriveExpeditionJournal(state: GameState): ExpeditionJournalMode
   const loomCount = LOOM_IDS.filter((id) => isComplete(flags, id)).length
   const discoveries: JournalDiscovery[] = []
 
+  if (state.player.graceUnlocked) {
+    discoveries.push({
+      id: 'grace',
+      title: 'Her Grace',
+      text: 'Man is not forsaken. Something warm remains where the cold cannot reach it.',
+    })
+  }
+
   if (isComplete(flags, 'word-tile-crypt-01')) {
     discoveries.push({
       id: 'tesseract',

@@ -59,6 +59,7 @@ export interface MonsterInstance {
   uiSlot?: number
   inCombatSlot?: boolean
   facingLeft?: boolean
+  patrolDirection?: -1 | 1
   // Instance-specific overrides
   zIndex?: number
 }
@@ -77,6 +78,7 @@ export interface Monster extends MonsterTemplate {
   uiSlot?: number
   inCombatSlot?: boolean
   facingLeft?: boolean
+  patrolDirection?: -1 | 1
 }
 
 /**
@@ -163,6 +165,7 @@ export interface Player {
   isJauntArmed: boolean // Whether jaunt is currently armed/ready to target
   // Rune cipher knowledge (granted by rune-learning encounters)
   runeCipherLearned: boolean
+  graceUnlocked: boolean
   strengthDamageMultiplier?: number
   strengthBoostRounds?: number
 }

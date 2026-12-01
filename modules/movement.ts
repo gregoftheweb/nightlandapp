@@ -4,6 +4,7 @@ import { setupCombat, checkForCombatCollision } from './combat'
 import { logIfDev } from './utils'
 import { executeMonsterRangedAttack } from './monsterRangedAttacks'
 import { canTraverseTerrain, buildTerrainDistances } from './terrain'
+import { SILENT_ROAD } from '@config/worldLayout'
 
 // ==================== PLAYER MOVEMENT ====================
 
@@ -127,6 +128,28 @@ export const moveMonsters = (
 
     const moveEveryTurns = Math.max(1, monster.moveEveryTurns ?? 1)
     if ((state.moveCount ?? 0) % moveEveryTurns !== 0) {
+      return
+    }
+
+    if (monster.shortName === 'silent_one') {
+      const direction =
+        monster.position.row <= SILENT_ROAD.startRow + 3
+          ? 1
+          : monster.position.row >= SILENT_ROAD.endRow - 3
+            ? -1
+            : (monster.patrolDirection ?? -1)
+      const nextRow = monster.position.row + direction
+      const next = { row: nextRow, col: SILENT_ROAD.col + 2 }
+      if (canTraverseTerrain(state, monster.position, next)) {
+        if (checkForCombatCollision(state, monster, next, playerPos)) {
+          setupCombat(state, dispatch, monster, playerPos)
+        } else {
+          dispatch({
+            type: 'MOVE_MONSTER',
+            payload: { id: monster.id, position: next, patrolDirection: direction },
+          })
+        }
+      }
       return
     }
 

@@ -19,9 +19,10 @@ export default function DeepSiloScreen8() {
     ? { ...puzzle.state, weaponCharged: true, discosOnTable: false }
     : puzzle.state
 
-  const handleBack = () => {
-    if (__DEV__) console.log('[DeepSilo] Heading back to control panel')
-    router.back()
+  const handleNext = () => {
+    router.replace(
+      viewState.weaponCharged ? '/sub-games/deep-silo/screen6' : '/sub-games/deep-silo/screen7'
+    )
   }
 
   const handleComplete = async () => {
@@ -31,7 +32,7 @@ export default function DeepSiloScreen8() {
   const copy = !viewState.weaponCharged
     ? 'The station shudders awake, but the current has nowhere to gather. The secret in Persius’s note remains unfulfilled.'
     : viewState.discosOnTable
-      ? 'Discos hums upon the plate, bright with stored Earth Current. The charge has taken—but the weapon must be reclaimed.'
+      ? 'The generator has shut down. Discos hums upon the table, bright with stored Earth Current. Christos must reclaim it before leaving.'
       : 'Discos rests once more in your hand. A deep, steady current answers your grip; the old weapon has awakened to greater power.'
 
   return (
@@ -51,9 +52,9 @@ export default function DeepSiloScreen8() {
                 <Text style={styles.buttonText}>Return to the Redoubt</Text>
               </TouchableOpacity>
             ) : (
-              <TouchableOpacity style={styles.button} onPress={handleBack} activeOpacity={0.7}>
+              <TouchableOpacity style={styles.button} onPress={handleNext} activeOpacity={0.7}>
                 <Text style={styles.buttonText}>
-                  {viewState.weaponCharged ? 'Go back and pick up Discos' : 'Go back'}
+                  {viewState.weaponCharged ? 'Return to the table' : 'Return to the control panel'}
                 </Text>
               </TouchableOpacity>
             ))}

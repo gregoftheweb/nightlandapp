@@ -39,7 +39,14 @@ interface DebugMinimapProps {
   mapSize?: number
 }
 
-const STATIC_BUILDING_IDS = new Set(['redoubt', 'healingPool', 'poisonPool', 'cursedTotem'])
+const STATIC_BUILDING_IDS = new Set([
+  'redoubt',
+  'healingPool',
+  'poisonPool',
+  'cursedTotem',
+  'houseOfSilence',
+  'maryPool',
+])
 
 const LEGEND_ITEMS = [
   { label: 'Player', color: '#00ff66' },

@@ -16,6 +16,19 @@ const salamanderEffect = collectible.salamanderLetter.effects?.[0] as Extract<
 >
 
 describe('rune-locked message display', () => {
+  test.each([
+    ['silentOnesNote', false],
+    ['hiddenNote', true],
+    ['avalonNote', true],
+  ] as const)('%s has the intended readability before and after the obelisk', (key, locked) => {
+    const state = createInitialGameState()
+    const effect = collectible[key].effects?.[0] as Extract<Effect, { type: 'showMessage' }>
+    const before = resolveMessageEffectDisplay(state, effect)
+    expect(before.fontFamily === 'NotoSansRunic').toBe(locked)
+    expect(before.text === effect.message).toBe(!locked)
+    state.player.runeCipherLearned = true
+    expect(resolveMessageEffectDisplay(state, effect).text).toBe(effect.message)
+  })
   test('returns real text unchanged when no gate is configured', () => {
     const state = createInitialGameState()
     expect(resolveMessageEffectDisplay(state, persiusEffect, 'persius-scroll')).toEqual({

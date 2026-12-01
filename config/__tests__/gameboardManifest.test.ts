@@ -18,11 +18,14 @@ describe('real gameboard manifest', () => {
       'current-loom-first',
       'current-looms-branches',
       'jaunt-cave-first',
+      'silent-ones-note',
       'deep-silo',
       'rune-obelisk',
+      'hidden-note',
       'current-loom-fourth',
       'jaunt-cave-second',
       'current-loom-fifth',
+      'avalon-note',
     ])
   })
 

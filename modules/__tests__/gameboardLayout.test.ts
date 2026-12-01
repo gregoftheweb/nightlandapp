@@ -41,6 +41,9 @@ const encounterIds = [
   'rune-obelisk',
   'word-tile-crypt-01',
   'word-tile-crypt-02',
+  'word-tile-crypt-03',
+  'word-tile-crypt-04',
+  'word-tile-crypt-05',
   'current-loom-01',
   'current-loom-02',
   'current-loom-03',
@@ -120,13 +123,15 @@ function turnAngles(points: readonly { row: number; col: number }[]): number[] {
 }
 
 describe('gameboard layout integration', () => {
-  test('seeds all four static buildings with their real footprints', () => {
+  test('seeds static buildings with their real footprints', () => {
     const level = levels['1']
     const registry = buildBoardOccupancyRegistry(level)
     const entries = registry.snapshot()
     expect(entries).toEqual(
       expect.arrayContaining([
         { id: 'redoubt_192_192', position: { row: 192, col: 192 }, width: 16, height: 16 },
+        { id: 'houseOfSilence_35_216', position: { row: 35, col: 216 }, width: 16, height: 16 },
+        { id: 'maryPool_52_216', position: { row: 52, col: 216 }, width: 4, height: 4 },
         {
           id: 'healingPool_375_20',
           position: { row: 375, col: 20 },
@@ -202,7 +207,7 @@ describe('gameboard layout integration', () => {
     })
     expect(registry.isFree(level.playerSpawn, { width: 1, height: 1 }).free).toBe(false)
     expect(registry.isFree({ row: 265, col: 255 }, { width: 1, height: 1 }).free).toBe(false)
-    expect(entries.filter((entry) => !entry.id.includes('-terrain-'))).toHaveLength(23)
+    expect(entries.filter((entry) => !entry.id.includes('-terrain-'))).toHaveLength(25)
   })
 
   test('rejects conflicts with the Watcher and a static building', () => {

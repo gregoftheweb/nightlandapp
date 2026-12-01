@@ -63,6 +63,7 @@ export type Effect =
       type: 'unlock_rune_cipher'
       description?: string
     }
+  | { type: 'unlock_grace_ability'; description?: string }
   | {
       type: 'stun'
       duration: number

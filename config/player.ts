@@ -45,6 +45,7 @@ export const playerConfig: Player = {
   isJauntArmed: false,
   // Rune cipher knowledge (granted by rune-learning encounters)
   runeCipherLearned: false,
+  graceUnlocked: false,
   strengthDamageMultiplier: 1,
   strengthBoostRounds: 0,
 }

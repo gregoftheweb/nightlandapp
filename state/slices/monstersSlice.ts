@@ -25,6 +25,7 @@ export function reduceMonsters(state: GameState, action: any): GameState | null 
             ? {
                 ...monster,
                 position: action.payload.position,
+                patrolDirection: action.payload.patrolDirection ?? monster.patrolDirection,
                 facingLeft:
                   action.payload.position.col < monster.position.col
                     ? true

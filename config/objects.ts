@@ -2,6 +2,7 @@
 import { GameObject, NonCollisionObject } from './types'
 
 import redoubtImg from '@assets/images/sprites/buildings/gameboard-buildings/redoubt.webp'
+import houseOfSilenceImg from '@assets/images/sprites/buildings/gameboard-buildings/house-of-silence.png'
 import riverIMG from '@assets/images/sprites/buildings/river1.webp'
 import cursedTotemIMG from '@assets/images/sprites/buildings/gameboard-buildings/cursed-totem.webp'
 import petrifiedWillowIMG from '@assets/images/sprites/buildings/gameboard-buildings/petrified-willow.webp'
@@ -15,6 +16,7 @@ import waterPoolImg from '@assets/images/sprites/buildings/gameboard-buildings/p
 import generatedFootprintsBlueIMG from '@assets/images/items/quest/footprints-blue.webp'
 import generatedFootprintsGreenIMG from '@assets/images/items/quest/footprints-green.webp'
 import generatedFootprintsRedIMG from '@assets/images/items/quest/footprints-red.webp'
+import silentRoadIMG from '@assets/images/sprites/buildings/silent-road-segment.png'
 
 // WEAPONS TEMPLATES - Pure templates without position data
 const weapons: Record<string, GameObject> = {
@@ -170,7 +172,112 @@ If I fall, seek what I have hidden. The cure is real. The escape is real. Carry 
 
 — The Salamander`
 
+export const SILENT_ONES_NOTE = `The road is older than the stones beside it. Christos sees figures moving along it in solemn procession: hooded, silent, and indifferent to all who leave them room. They walk between the wastes and the House of Silence, whose open door has never closed.
+
+The old accounts agree on one warning. A Silent One need not hunt. If approached, it can still the heart with a touch. Steel and ordinary Discos light pass through it. Christos must give the procession its road until the Earth Current can strengthen his weapon.`
+
+export const HIDDEN_NOTE = `The Salamander's last chart carries the Tesseract's mark across the Night Land. Its line ends at the House of Silence, not at the hill beyond. Beneath the drawing of its open door, one word is cut so deeply the stone has cracked: HIDDEN.
+
+Christos turns the tablet over. There is no road drawn out of the House.`
+
+export const AVALON_NOTE = `Avalon was once a name for green fields and sweet summer air. The Salamander's Tesseract may make such a morning real again: sunlight on the faces of children who have known only the Pyramid's lamps, warm rain, and a world where no road belongs to the dead. Christos reads the promise and thinks of all who still wait behind the Circle.`
+
 export const collectible: Record<string, GameObject> = {
+  silentOnesNote: {
+    kind: 'object',
+    shortName: 'silentOnesNote',
+    category: 'collectible',
+    name: 'The Silent Road',
+    description: SILENT_ONES_NOTE,
+    type: 'collectible',
+    collectible: true,
+    active: true,
+    usable: true,
+    consumeOnUse: false,
+    effects: [{ type: 'showMessage', message: SILENT_ONES_NOTE }],
+  },
+  hiddenNote: {
+    kind: 'object',
+    shortName: 'hiddenNote',
+    category: 'collectible',
+    name: 'The Hidden Inscription',
+    description: HIDDEN_NOTE,
+    type: 'collectible',
+    collectible: true,
+    active: true,
+    usable: true,
+    consumeOnUse: false,
+    effects: [
+      {
+        type: 'showMessage',
+        message: HIDDEN_NOTE,
+        lockedUntilFlag: 'runeCipherLearned',
+        lockedSeed: 'hidden-note',
+      },
+    ],
+  },
+  avalonNote: {
+    kind: 'object',
+    shortName: 'avalonNote',
+    category: 'collectible',
+    name: 'A Vision of Avalon',
+    description: AVALON_NOTE,
+    type: 'collectible',
+    collectible: true,
+    active: true,
+    usable: true,
+    consumeOnUse: false,
+    effects: [
+      {
+        type: 'showMessage',
+        message: AVALON_NOTE,
+        lockedUntilFlag: 'runeCipherLearned',
+        lockedSeed: 'avalon-note',
+      },
+    ],
+  },
+  silentOnesClue: {
+    kind: 'object',
+    shortName: 'silentOnesClue',
+    category: 'collectible',
+    name: 'Carved Word: Silent Ones',
+    description: 'A loose stone bears the answer SILENTONES.',
+    type: 'collectible',
+    image: maguffinRockIMG,
+    collectible: true,
+    active: true,
+    usable: true,
+    consumeOnUse: false,
+    effects: [{ type: 'showMessage', message: 'A loose stone bears one clear word: SILENTONES.' }],
+  },
+  hiddenClue: {
+    kind: 'object',
+    shortName: 'hiddenClue',
+    category: 'collectible',
+    name: 'Carved Word: Hidden',
+    description: 'A loose stone bears the answer HIDDEN.',
+    type: 'collectible',
+    image: maguffinRockIMG,
+    collectible: true,
+    active: true,
+    usable: true,
+    consumeOnUse: false,
+    effects: [{ type: 'showMessage', message: 'A loose stone bears one clear word: HIDDEN.' }],
+  },
+  avalonClue: {
+    kind: 'object',
+    shortName: 'avalonClue',
+    category: 'collectible',
+    name: 'Carved Word: Avalon',
+    description: 'A loose stone bears the answer AVALON.',
+    type: 'collectible',
+    image: maguffinRockIMG,
+    collectible: true,
+    active: true,
+    usable: true,
+    consumeOnUse: false,
+    effects: [{ type: 'showMessage', message: 'A loose stone bears one clear word: AVALON.' }],
+  },
   persiusNote2: {
     kind: 'object',
     shortName: 'persiusNote2',
@@ -244,6 +351,20 @@ const nonCollisionTemplates: Record<
   string,
   Omit<NonCollisionObject, 'id' | 'position' | 'rotation'>
 > = {
+  'silent-road': {
+    kind: 'nonCollision',
+    shortName: 'silent-road',
+    category: 'decoration',
+    name: 'The Road of the Silent Ones',
+    description: 'A long stone road leads toward the House. Hooded figures have worn it smooth.',
+    width: 6,
+    height: 10,
+    image: silentRoadIMG,
+    zIndex: 0,
+    type: 'decoration',
+    canTap: false,
+    active: true,
+  },
   'generated-footsteps-green': {
     kind: 'nonCollision',
     shortName: 'generated-footsteps-green',
@@ -311,6 +432,41 @@ const nonCollisionTemplates: Record<
 
 // BUILDINGS TEMPLATES - Pure templates without position data
 const buildings: Record<string, GameObject> = {
+  houseOfSilence: {
+    kind: 'object',
+    shortName: 'houseOfSilence',
+    category: 'building',
+    name: 'House of Silence',
+    description: 'Its lights do not flicker. Its door has never closed.',
+    width: 16,
+    height: 16,
+    image: houseOfSilenceImg,
+    active: true,
+    zIndex: 0,
+    subGame: {
+      instanceId: 'house-of-silence',
+      ctaLabel: 'Approach the open door',
+      requiresPlayerOnObject: true,
+    },
+  },
+  maryPool: {
+    kind: 'object',
+    shortName: 'maryPool',
+    category: 'building',
+    name: 'The Pool of Mary',
+    description:
+      'A still basin in a sheltered fold of stone below the House. A worn statue stands beside it.',
+    width: 4,
+    height: 4,
+    image: sanctuaryPoolImg,
+    active: true,
+    zIndex: 0,
+    subGame: {
+      instanceId: 'pool-of-mary',
+      ctaLabel: 'Enter the hidden grotto',
+      requiresPlayerOnObject: true,
+    },
+  },
   redoubt: {
     kind: 'object',
     shortName: 'redoubt',

@@ -66,6 +66,7 @@ describe('Self-Healing Mechanic', () => {
       jauntCrystalReserve: 0,
       isJauntArmed: false,
       runeCipherLearned: false,
+      graceUnlocked: false,
     }
 
     return {

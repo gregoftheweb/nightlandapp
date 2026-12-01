@@ -52,6 +52,15 @@ describe.each([
     rewardId: 'salamander-letter',
     failureMessage: 'Christos failed to spell SALAMANDER.',
   },
+  ...[
+    ['03', 'SILENTONES', 'silent-ones-note'],
+    ['04', 'HIDDEN', 'hidden-note'],
+    ['05', 'AVALON', 'avalon-note'],
+  ].map(([number, word, rewardId]) => ({
+    instanceId: `word-tile-crypt-${number}`,
+    rewardId,
+    failureMessage: `Christos failed to spell ${word}.`,
+  })),
 ])('$instanceId lifecycle through parsed content', ({ instanceId, rewardId, failureMessage }) => {
   it('enters, grants its reward, succeeds idempotently, and routes revisits to success', async () => {
     const harness = makeLifecycle(instanceId)

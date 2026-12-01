@@ -131,6 +131,7 @@ export function buildBoardOccupancyRegistry(level: Level): BoardOccupancyRegistr
     })
   })
   level.nonCollisionObjects?.forEach((object) => {
+    if (object.shortName === 'silent-road') return // visible path, never a placement obstacle
     if (object.collisionMask?.length) {
       object.collisionMask.forEach((segment, index) => {
         seed.push({
@@ -487,7 +488,10 @@ function generateLayoutAttempt(
   }
 
   if (errors.length > 0) return { success: false, errors }
-  const generatedItems = generateTrailItems(trailNetwork, occupancy, random, firstFootstep)
+  const generatedItems = [
+    ...generateTrailItems(trailNetwork, occupancy, random, firstFootstep),
+    ...generateWordGridClues(placements, occupancy),
+  ]
   return {
     success: true,
     value: {
@@ -507,6 +511,38 @@ const TRAIL_ITEM_COUNTS = {
   jauntJuice: 2,
   injectaGrande: 2,
 } as const
+
+const WORD_GRID_CLUES: Record<string, string> = {
+  'word-tile-crypt-03': 'silentOnesClue',
+  'word-tile-crypt-04': 'hiddenClue',
+  'word-tile-crypt-05': 'avalonClue',
+}
+
+/** Put a usable answer stone beside each late word-grid entrance, not on its footprint. */
+function generateWordGridClues(
+  placements: readonly EncounterPlacement[],
+  occupancy: BoardOccupancyRegistry
+): Item[] {
+  const clues: Item[] = []
+  for (const placement of placements) {
+    const template = WORD_GRID_CLUES[placement.instanceId]
+    if (!template) continue
+    const { row, col } = placement.position
+    const candidates = [
+      { row: row + placement.footprint.height, col: col + 2 },
+      { row: row - 1, col: col + 2 },
+      { row: row + 2, col: col + placement.footprint.width },
+      { row: row + 2, col: col - 1 },
+    ]
+    const position = candidates.find(
+      (candidate) => occupancy.isFree(candidate, { width: 1, height: 1 }).free
+    )
+    if (!position) continue
+    const id = occupancy.reserve(template, position, { width: 1, height: 1 })
+    clues.push(createItemInstance(template, position, { id }))
+  }
+  return clues
+}
 
 function generateTrailItems(
   trailNetwork: TrailNetwork,

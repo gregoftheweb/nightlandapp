@@ -89,13 +89,17 @@ export default function DeepSiloScreen6() {
   const handleTableAction = async () => {
     if (puzzle.state.discosOnTable) {
       await puzzle.commit(pickUpDiscos(puzzle.state))
-      setFeedback('You lift Discos from the plate. Stored power hums through the metal.')
+      if (puzzle.state.weaponCharged) {
+        router.replace('/sub-games/deep-silo/screen8')
+      } else {
+        setFeedback('Christos lifts Discos from the plate. The metal is still cold.')
+      }
       return
     }
     const result = placeDiscos(puzzle.state)
     await puzzle.commit(result.state)
     if (!result.surge) {
-      setFeedback('Discos settles into the metal plate. It waits in the darkness.')
+      setFeedback('Discos settles against the copper contacts. The control switch waits nearby.')
       return
     }
     setShowSpark(true)

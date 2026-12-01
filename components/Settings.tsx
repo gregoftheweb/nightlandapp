@@ -231,6 +231,28 @@ function Settings({
                 contentContainerStyle={styles.scrollViewContent}
                 showsVerticalScrollIndicator={true}
               >
+                {subGamesCompleted?.['word-tile-crypt-05'] === true && (
+                  <>
+                    <TouchableOpacity
+                      style={styles.debugActionRow}
+                      onPress={() => setShowMinimap(true)}
+                      activeOpacity={0.7}
+                    >
+                      <Text style={styles.debugActionText}>View the Night Land map</Text>
+                    </TouchableOpacity>
+                    <DebugMinimap
+                      visible={showMinimap}
+                      onClose={() => setShowMinimap(false)}
+                      boardSize={boardSize}
+                      encounterPlacements={encounterPlacements}
+                      greatPowers={greatPowers}
+                      levelObjects={levelObjects}
+                      terrainRegions={terrainRegions}
+                      nonCollisionObjects={nonCollisionObjects}
+                      playerPosition={playerPosition}
+                    />
+                  </>
+                )}
                 <Text style={styles.sectionTitle}>Quest Discoveries</Text>
                 {completedPuzzles.length === 0 ? (
                   <Text style={styles.emptyText}>Nothing discovered yet.</Text>

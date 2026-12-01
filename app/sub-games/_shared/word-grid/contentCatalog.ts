@@ -4,6 +4,11 @@ import { VALID_WORD_GRID_CONTENT } from './__fixtures__/manifestFixtures'
 import { createWordGridAssetCatalog, WORD_GRID_ASSETS } from './assetCatalog'
 import { wordTileCrypt01Content } from './content/wordTileCrypt01'
 import { wordTileCrypt02Content } from './content/wordTileCrypt02'
+import {
+  wordTileCrypt03Content,
+  wordTileCrypt04Content,
+  wordTileCrypt05Content,
+} from './content/lateWordTiles'
 import { createWordGridShapeAdapter } from './manifestAdapter'
 
 const fixtureAssetsResult = createWordGridAssetCatalog(
@@ -31,6 +36,10 @@ export const RAW_WORD_GRID_CONTENT = buildRawCatalog([
     instanceId: wordTileCrypt02Content.instanceId,
     content: wordTileCrypt02Content,
   },
+  ...[wordTileCrypt03Content, wordTileCrypt04Content, wordTileCrypt05Content].map((content) => ({
+    instanceId: content.instanceId,
+    content,
+  })),
 ])
 
 export const WORD_GRID_SHAPE_ADAPTER = createWordGridShapeAdapter({

@@ -34,6 +34,17 @@ const executeAttack = (
   weapon?: Item,
   upgrade?: WeaponUpgrade
 ): boolean => {
+  if (
+    attacker.id === 'christos' &&
+    defender.shortName === 'silent_one' &&
+    (weapon?.id !== 'weapon-discos-001' || (upgrade?.damageMultiplier ?? 1) < 2)
+  ) {
+    dispatch({
+      type: 'ADD_COMBAT_LOG',
+      payload: { message: 'Only a Discos charged in the Deep Silo can touch a Silent One.' },
+    })
+    return false
+  }
   const attackRoll = rollD20()
   const totalAttack = weapon
     ? calculateWeaponAttackTotal(attackRoll, attacker.attack, weapon, upgrade)
@@ -391,6 +402,20 @@ export const setupCombat = (
   monster: Monster,
   playerPosOverride?: Position
 ): void => {
+  if (
+    monster.shortName === 'silent_one' &&
+    (state.weaponUpgrades['weapon-discos-001']?.damageMultiplier ?? 1) < 2
+  ) {
+    dispatch({
+      type: 'GAME_OVER',
+      payload: {
+        message:
+          'A Silent One touches Christos. His heart falls still before the Discos can answer.',
+        killerName: 'Silent One',
+      },
+    })
+    return
+  }
   logIfDev(`\n⚔️ SETTING UP COMBAT with ${monster.name}`)
   logIfDev(`📊 BEFORE SETUP - state.attackSlots:`, state.attackSlots)
   logIfDev(`📊 BEFORE SETUP - state.inCombat:`, state.inCombat)
@@ -760,6 +785,13 @@ export const processRangedAttackImpact = (
   const equippedWeapon = getEquippedRangedWeapon(state)
   if (!equippedWeapon || !isMonsterInEquippedRangedWeaponRange(state, targetMonster)) {
     logIfDev('Target is out of range at projectile impact')
+    return false
+  }
+  if (targetMonster.shortName === 'silent_one') {
+    dispatch({
+      type: 'ADD_COMBAT_LOG',
+      payload: { message: 'The shot passes through the Silent One without harm.' },
+    })
     return false
   }
   const upgrade = getWeaponUpgrade(state, equippedWeapon.id!)

@@ -10,7 +10,7 @@ import type { GameboardManifest } from './types/gameboard'
  * not placement concerns, and therefore are not represented by this manifest.
  */
 export const GAMEBOARD_MANIFEST = {
-  version: 5,
+  version: 6,
   slots: [
     {
       slotId: 'tesseract-note',
@@ -62,6 +62,13 @@ export const GAMEBOARD_MANIFEST = {
       contentRef: 'jaunt-cave',
     },
     {
+      slotId: 'silent-ones-note',
+      shapeId: 'word-grid',
+      kind: 'range',
+      placement: { minPct: 0.52, maxPct: 0.56 },
+      contentRef: 'word-tile-crypt-03',
+    },
+    {
       slotId: 'deep-silo',
       shapeId: 'one-off',
       kind: 'range',
@@ -74,6 +81,13 @@ export const GAMEBOARD_MANIFEST = {
       kind: 'range',
       placement: { minPct: 0.66, maxPct: 0.7 },
       contentRef: 'rune-obelisk',
+    },
+    {
+      slotId: 'hidden-note',
+      shapeId: 'word-grid',
+      kind: 'range',
+      placement: { minPct: 0.7, maxPct: 0.74 },
+      contentRef: 'word-tile-crypt-04',
     },
     {
       slotId: 'current-loom-fourth',
@@ -95,6 +109,13 @@ export const GAMEBOARD_MANIFEST = {
       kind: 'range',
       placement: { minPct: 0.9, maxPct: 0.94 },
       contentRef: 'current-loom-05',
+    },
+    {
+      slotId: 'avalon-note',
+      shapeId: 'word-grid',
+      kind: 'range',
+      placement: { minPct: 0.95, maxPct: 0.97 },
+      contentRef: 'word-tile-crypt-05',
     },
   ],
 } satisfies GameboardManifest

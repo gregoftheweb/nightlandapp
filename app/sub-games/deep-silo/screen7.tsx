@@ -20,7 +20,10 @@ export default function DeepSiloScreen7() {
   }
 
   const handlePowerOn = async () => {
-    await puzzle.commit(powerOn(puzzle.state).state)
+    const result = powerOn(puzzle.state)
+    // The charging cycle shuts itself off once it has taken. Christos can
+    // return directly to the table without retracing the switch sequence.
+    await puzzle.commit(result.chargedNow ? powerOff(result.state) : result.state)
     router.push('/sub-games/deep-silo/switch-animation' as any)
   }
 
