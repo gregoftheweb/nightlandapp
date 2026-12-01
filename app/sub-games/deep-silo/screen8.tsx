@@ -49,7 +49,7 @@ export default function DeepSiloScreen8() {
                 onPress={() => void handleComplete()}
                 activeOpacity={0.7}
               >
-                <Text style={styles.buttonText}>Return to the Redoubt</Text>
+                <Text style={styles.buttonText}>Return to the Night Land</Text>
               </TouchableOpacity>
             ) : (
               <TouchableOpacity style={styles.button} onPress={handleNext} activeOpacity={0.7}>
